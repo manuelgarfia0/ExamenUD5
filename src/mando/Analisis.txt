@@ -1,0 +1,94 @@
+class Mando implements Comparable<Mando>
+	- String modelo
+	- double precio
+	- boolean encendido = false
+
+	+ Mando(modelo, precio) throws ModeloException
+
+	+ getModelo()
+	+ getPrecio()
+	+ isEncendido()
+
+	+ setPrecio()
+
+	+ void encender()
+	+ void apagar()
+
+	override:
+		+ equals(Object o)   // por modelo
+		+ compareTo(Mando m) // por modelo (orden alfabético)
+		+ toString()
+
+class MandoTelevision extends Mando implements ControlVolumen
+	- int volumen = 0
+	- int canal = 1
+
+	+ MandoTelevision(modelo, precio)
+
+	+ getVolumen()
+	+ getCanal()
+
+	+ setCanal()
+	+ subirCanal()
+	+ bajarCanal()
+
+	override:
+		+ void subirVolumen()   // +5
+		+ void bajarVolumen()   // -5
+		+ toString()
+
+class MandoMinicadena extends Mando implements ControlVolumen
+	- int volumen = 0
+
+	+ MandoMinicadena(modelo, precio)
+
+	+ getVolumen()
+
+	override:
+		+ void subirVolumen()   // +10
+		+ void bajarVolumen()   // -10
+		+ toString()
+
+class MandoAspiradora extends Mando implements ControlVelocidad
+	- int velocidad = 0   // max 3
+
+	+ MandoAspiradora(modelo, precio)
+
+	+ getVelocidad()
+
+	override:
+		+ void subirVelocidad()   // +1 (max 3) -> excepción si supera
+		+ void bajarVelocidad()   // -1 (min 0)
+		+ toString()
+
+class MandoAireAcondicionado extends Mando implements ControlVelocidad
+	enum Modo {FRIO, CALOR}
+
+	- Modo modo = Modo.FRIO
+	- int temperatura
+	- int velocidad = 0   // max 5
+
+	+ MandoAireAcondicionado(modelo, precio, temperatura)
+
+	+ getModo()
+	+ getTemperatura()
+	+ getVelocidad()
+
+	+ cambiarModo()
+	+ subirTemperatura()
+	+ bajarTemperatura()
+
+	override:
+		+ void subirVelocidad()   // +1 (max 5) -> excepción si supera
+		+ void bajarVelocidad()   // -1 (min 0)
+		+ toString()
+
+interface ControlVolumen
+	+ void subirVolumen()
+	+ void bajarVolumen()
+
+interface ControlVelocidad
+	+ void subirVelocidad()
+	+ void bajarVelocidad()
+
+class ModeloException extends exception
